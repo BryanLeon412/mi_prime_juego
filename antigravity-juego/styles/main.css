@@ -1,0 +1,394 @@
+/* ==========================================================================
+   Neon Breakout — Estilos Mobile-First con unidades relativas
+   ========================================================================== */
+
+:root {
+  --bg-void: #050711;
+  --bg-deep: #090d20;
+  --bg-panel: rgba(11, 17, 40, 0.88);
+  --neon-cyan: #00f5ff;
+  --neon-magenta: #ff2a85;
+  --neon-amber: #ffd300;
+  --neon-green: #39ff14;
+  --neon-violet: #9d4edd;
+  --text-main: #eef6ff;
+  --text-muted: #8ea4d2;
+  --border-thin: 0.09375rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  background-color: var(--bg-void);
+  background-image:
+    radial-gradient(circle at 20% 15%, rgba(0, 245, 255, 0.14), transparent 45%),
+    radial-gradient(circle at 80% 85%, rgba(255, 42, 133, 0.14), transparent 45%);
+  color: var(--text-main);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.4;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Contenedor principal (Mobile-First) */
+.game-shell {
+  width: min(100%, 56rem);
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding: clamp(0.5rem, 2.2vw, 1.25rem);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: clamp(0.5rem, 1.8vh, 1rem);
+  align-items: center;
+}
+
+/* HUD superior */
+.hud {
+  width: 100%;
+  background: var(--bg-panel);
+  border: var(--border-thin) solid rgba(0, 245, 255, 0.38);
+  border-radius: var(--radius-md);
+  padding: 0.625rem 0.875rem;
+  box-shadow:
+    0 0 0.9rem rgba(0, 245, 255, 0.18),
+    inset 0 0 0.75rem rgba(0, 245, 255, 0.08);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.625rem;
+}
+
+.hud__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hud__dot {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background-color: var(--neon-cyan);
+  box-shadow: 0 0 0.6rem var(--neon-cyan), 0 0 1.1rem var(--neon-cyan);
+  flex-shrink: 0;
+}
+
+.hud__title {
+  font-size: clamp(0.95rem, 3.4vw, 1.25rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--text-main);
+  text-shadow: 0 0 0.55rem rgba(0, 245, 255, 0.65);
+}
+
+.hud__stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-inline-start: auto;
+}
+
+.hud__stat {
+  min-width: 4rem;
+  padding: 0.28rem 0.5rem;
+  border-radius: var(--radius-sm);
+  background: rgba(5, 7, 17, 0.72);
+  border: var(--border-thin) solid rgba(255, 255, 255, 0.12);
+  text-align: center;
+}
+
+.hud__stat dt {
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+.hud__stat dd {
+  font-size: clamp(0.85rem, 2.5vw, 1.05rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.hud__stat--cyan dd {
+  color: var(--neon-cyan);
+  text-shadow: 0 0 0.45rem rgba(0, 245, 255, 0.7);
+}
+
+.hud__stat--green dd {
+  color: var(--neon-green);
+  text-shadow: 0 0 0.45rem rgba(57, 255, 20, 0.7);
+}
+
+.hud__stat--magenta dd {
+  color: var(--neon-magenta);
+  text-shadow: 0 0 0.45rem rgba(255, 42, 133, 0.7);
+}
+
+.hud__stat--amber dd {
+  color: var(--neon-amber);
+  text-shadow: 0 0 0.45rem rgba(255, 211, 0, 0.7);
+}
+
+/* Arena del juego */
+.arena-section {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.arena-wrapper {
+  position: relative;
+  width: min(100%, 30rem, 54dvh);
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-md);
+  border: var(--border-thin) solid rgba(0, 245, 255, 0.72);
+  background: var(--bg-deep);
+  overflow: hidden;
+  box-shadow:
+    0 0 1.25rem rgba(0, 245, 255, 0.25),
+    0 0 2.25rem rgba(255, 42, 133, 0.15),
+    inset 0 0 1.25rem rgba(0, 245, 255, 0.1);
+}
+
+.arena-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+/* Overlay inicial / pausa / fin */
+.overlay {
+  position: absolute;
+  inset: 0;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 0.55rem;
+  overflow-y: auto;
+  background: rgba(5, 7, 17, 0.72);
+  backdrop-filter: blur(0.25rem);
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.overlay--hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.overlay__tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--neon-magenta);
+  text-shadow: 0 0 0.5rem rgba(255, 42, 133, 0.8);
+}
+
+.overlay__title {
+  font-size: clamp(1.3rem, 5.2vw, 1.9rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: var(--neon-cyan);
+  text-shadow:
+    0 0 0.7rem rgba(0, 245, 255, 0.85),
+    0 0 1.4rem rgba(0, 245, 255, 0.4);
+}
+
+.overlay__subtitle {
+  max-width: 26ch;
+  font-size: clamp(0.8rem, 2.6vw, 0.92rem);
+  color: var(--text-main);
+  opacity: 0.92;
+}
+
+/* Tabla compacta Top 5 Récords */
+.records-box {
+  width: min(100%, 19rem);
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background: rgba(9, 13, 32, 0.88);
+  border: var(--border-thin) solid rgba(57, 255, 20, 0.45);
+  box-shadow: 0 0 0.85rem rgba(57, 255, 20, 0.16);
+}
+
+.records-box__heading {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--neon-green);
+  text-shadow: 0 0 0.45rem rgba(57, 255, 20, 0.65);
+  margin-bottom: 0.35rem;
+}
+
+.records-box__heading--new {
+  color: var(--neon-amber);
+  text-shadow: 0 0 0.55rem rgba(255, 211, 0, 0.8);
+}
+
+.records-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.records-list__item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.2rem 0.45rem;
+  border-radius: 0.3rem;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-main);
+}
+
+.records-list__item--highlight {
+  background: rgba(0, 245, 255, 0.16);
+  border: var(--border-thin) solid rgba(0, 245, 255, 0.55);
+  color: var(--neon-cyan);
+  font-weight: 700;
+}
+
+.records-list__meta {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+/* Barra inferior de controles */
+.controls-bar {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.625rem;
+}
+
+.controls-bar__touch,
+.controls-bar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.neon-btn {
+  appearance: none;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--neon-cyan);
+  background: rgba(11, 17, 40, 0.9);
+  border: var(--border-thin) solid rgba(0, 245, 255, 0.6);
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 0.95rem;
+  min-height: 2.5rem;
+  cursor: pointer;
+  box-shadow: 0 0 0.65rem rgba(0, 245, 255, 0.22);
+  transition: transform 0.12s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.neon-btn:hover:not(:disabled) {
+  background: rgba(0, 245, 255, 0.14);
+  box-shadow: 0 0 1rem rgba(0, 245, 255, 0.5);
+}
+
+.neon-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.neon-btn:focus-visible {
+  outline: 0.125rem solid var(--neon-amber);
+  outline-offset: 0.125rem;
+}
+
+.neon-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.neon-btn--primary {
+  color: var(--bg-void);
+  background: var(--neon-cyan);
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 1.1rem rgba(0, 245, 255, 0.65);
+}
+
+.neon-btn--primary:hover:not(:disabled) {
+  background: #5ff9ff;
+  box-shadow: 0 0 1.4rem rgba(0, 245, 255, 0.85);
+}
+
+.neon-btn--accent {
+  color: var(--neon-magenta);
+  border-color: rgba(255, 42, 133, 0.65);
+  box-shadow: 0 0 0.65rem rgba(255, 42, 133, 0.25);
+}
+
+.neon-btn--accent:hover:not(:disabled) {
+  background: rgba(255, 42, 133, 0.14);
+  box-shadow: 0 0 1rem rgba(255, 42, 133, 0.55);
+}
+
+.neon-btn--control {
+  min-width: 3.4rem;
+  font-size: 1rem;
+}
+
+/* Tablet (>= 768px / 48em) */
+@media (min-width: 48em) {
+  .hud {
+    padding: 0.75rem 1.25rem;
+  }
+
+  .hud__stat {
+    min-width: 5.5rem;
+    padding: 0.35rem 0.8rem;
+  }
+
+  .arena-wrapper {
+    width: min(100%, 34rem, 58dvh);
+  }
+}
+
+/* Escritorio (>= 1440px / 90em) */
+@media (min-width: 90em) {
+  .game-shell {
+    width: min(100%, 62rem);
+    gap: 1.1rem;
+  }
+
+  .arena-wrapper {
+    width: min(100%, 36rem, 60dvh);
+  }
+
+  /* En escritorio amplio los botones táctiles siguen accesibles pero más compactos */
+  .controls-bar {
+    justify-content: center;
+    gap: 1.5rem;
+  }
+}

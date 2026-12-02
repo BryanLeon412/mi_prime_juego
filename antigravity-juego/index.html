@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neon Breakout</title>
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="hud" aria-label="Panel de estado del juego">
+      <div class="hud__brand">
+        <span class="hud__dot" aria-hidden="true"></span>
+        <h1 class="hud__title">NEON BREAKOUT</h1>
+      </div>
+
+      <dl class="hud__stats">
+        <div class="hud__stat hud__stat--cyan">
+          <dt>PUNTOS</dt>
+          <dd id="hud-score">0000</dd>
+        </div>
+        <div class="hud__stat hud__stat--green">
+          <dt>RÉCORD</dt>
+          <dd id="hud-best">0000</dd>
+        </div>
+        <div class="hud__stat hud__stat--magenta">
+          <dt>VIDAS</dt>
+          <dd id="hud-lives">3</dd>
+        </div>
+        <div class="hud__stat hud__stat--amber">
+          <dt>NIVEL</dt>
+          <dd id="hud-level">1</dd>
+        </div>
+      </dl>
+    </header>
+
+    <section class="arena-section" aria-label="Área de juego">
+      <div class="arena-wrapper">
+        <canvas
+          id="game-canvas"
+          class="arena-canvas"
+          role="img"
+          aria-label="Tablero del juego Neon Breakout"
+        ></canvas>
+
+        <div class="overlay" id="game-overlay">
+          <p class="overlay__tag">ARCADE EDITION</p>
+          <h2 class="overlay__title" id="overlay-title">NEON BREAKOUT</h2>
+          <p class="overlay__subtitle" id="overlay-subtitle">
+            Desliza o usa las flechas para mover la pala
+          </p>
+          <div class="records-box" id="records-box" hidden>
+            <p class="records-box__heading" id="records-heading">TOP 5 RÉCORDS</p>
+            <ol class="records-list" id="records-list"></ol>
+          </div>
+          <button type="button" class="neon-btn neon-btn--primary" id="btn-start">
+            INICIAR PARTIDA
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="controls-bar" aria-label="Controles del juego">
+      <div class="controls-bar__touch" role="group" aria-label="Controles táctiles">
+        <button type="button" class="neon-btn neon-btn--control" id="btn-left" aria-label="Mover izquierda">
+          ◀
+        </button>
+        <button type="button" class="neon-btn neon-btn--control" id="btn-right" aria-label="Mover derecha">
+          ▶
+        </button>
+      </div>
+
+      <div class="controls-bar__actions">
+        <button type="button" class="neon-btn" id="btn-sound" aria-pressed="false">
+          SONIDO: ON
+        </button>
+        <button type="button" class="neon-btn" id="btn-pause" disabled>
+          PAUSA
+        </button>
+        <button type="button" class="neon-btn neon-btn--accent" id="btn-restart" disabled>
+          REINICIAR
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <script defer src="src/config.js"></script>
+  <script defer src="src/records.js"></script>
+  <script defer src="src/audio.js"></script>
+  <script defer src="src/renderer.js"></script>
+  <script defer src="src/input.js"></script>
+  <script defer src="src/physics.js"></script>
+  <script defer src="src/game.js"></script>
+  <script defer src="src/main.js"></script>
+</body>
+</html>
